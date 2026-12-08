@@ -7,6 +7,7 @@
   <title>Тайны гепардов</title>
   <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -14,10 +15,11 @@
       <img src="img/logo.jpg" alt="Пятнистая большая кошка">
     </a>
 
-    <input class="menu-checkbox" type="checkbox" id="menu-checkbox" aria-label="Мобильное меню" aria-controls="main-navigation">
-    <label class="menu-toggle" for="menu-checkbox" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </label>
+    <button class="menu-toggle" type="button" aria-label="Мобильное меню" aria-expanded="false" aria-controls="main-navigation">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
 
     <nav class="site-nav" id="main-navigation" aria-label="Главная навигация">
       <a href="#about">About</a>
@@ -28,40 +30,38 @@
     </nav>
   </header>
 
-  <section class="hero" aria-label="Тайны гепардов">
-    <h1 class="hero__title"><span>Тайны</span> <span>гепардов</span></h1>
-  </section>
+  <h1 class="hero"><span class="visually-hidden">Тайны гепардов</span></h1>
 
   <main class="content" id="about">
     <article class="feature-row feature-row--first">
       <div class="feature-copy">
         <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quaerat veritatis fuga aliquid quis odit maiores nostrum necessitatibus maxime non! Molestias sit quibusdam quo quasi sequi hic nesciunt eaque facere velit.</p>
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deserunt pariatur quam vero, nesciunt ea quo cumque similique odio fugiat ipsam delectus neque exercitationem! Doloremque labore eaque nobis consectetur omnis? Accusantium?</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt pariatur quam vero, nesciunt ea quo cumque similique odio fugiat ipsam delectus neque exercitationem! Doloremque labore eaque nobis consectetur omnis? Accusantium?</p>
       </div>
       <div class="feature-image">
-        <img src="img/leopard-one.jpg" alt="Пятнистая кошка смотрит прямо перед собой" loading="lazy">
+        <img src="img/leopard-one.jpg" alt="Пятнистая кошка смотрит прямо перед собой" width="386" height="245">
       </div>
     </article>
 
     <article class="feature-row feature-row--second" id="blog">
       <div class="feature-image">
-        <img src="img/leopard-two.jpg" alt="Большая пятнистая кошка с открытой пастью" loading="lazy">
+        <img src="img/leopard-two.jpg" alt="Большая пятнистая кошка с открытой пастью" width="387" height="243">
       </div>
       <div class="feature-copy">
         <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quaerat veritatis fuga aliquid quis odit maiores nostrum necessitatibus maxime non! Molestias sit quibusdam quo quasi sequi hic nesciunt eaque facere velit.</p>
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Deserunt pariatur quam vero, nesciunt ea quo cumque similique odio fugiat ipsam delectus neque exercitationem! Doloremque labore eaque nobis consectetur omnis? Accusantium?</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt pariatur quam vero, nesciunt ea quo cumque similique odio fugiat ipsam delectus neque exercitationem! Doloremque labore eaque nobis consectetur omnis? Accusantium?</p>
       </div>
     </article>
   </main>
 
   <footer class="site-footer" id="contacts">
-    <div class="footer-social" aria-label="Социальные сети">
-      <a href="#contacts" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-      <a href="#contacts" aria-label="WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
-      <a href="#contacts" aria-label="Telegram"><i class="fa fa-telegram" aria-hidden="true"></i></a>
-      <a href="#contacts" aria-label="ВКонтакте"><i class="fa fa-vk" aria-hidden="true"></i></a>
-      <a href="#contacts" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-    </div>
+    <ul class="footer-social" aria-label="Социальные сети">
+      <li><i class="fa fa-github" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></li>
+      <li><i class="fa fa-whatsapp" aria-hidden="true"></i><span class="visually-hidden">WhatsApp</span></li>
+      <li><i class="fa fa-telegram" aria-hidden="true"></i><span class="visually-hidden">Telegram</span></li>
+      <li><i class="fa fa-vk" aria-hidden="true"></i><span class="visually-hidden">ВКонтакте</span></li>
+      <li><i class="fa fa-linkedin" aria-hidden="true"></i><span class="visually-hidden">LinkedIn</span></li>
+    </ul>
 
     <div class="footer-links" id="services">
       <a href="#about">About us</a>
