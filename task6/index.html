@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Формы и компоненты Bootstrap</title>
+  <link rel="stylesheet" href="vendor/bootstrap3/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap3/bootstrap-theme.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/demo-forms.js" defer></script>
+</head>
+<body>
+  <main class="components">
+    <h1 class="sr-only">Формы и компоненты Bootstrap</h1>
+
+    <form class="form-inline" aria-label="Горизонтальная форма входа" data-demo-form>
+      <div class="form-group">
+        <label for="inline-email">Email</label>
+        <input class="form-control" id="inline-email" type="text" inputmode="email" autocomplete="email"
+               placeholder="Введите email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Например, name@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="inline-password">Пароль</label>
+        <input class="form-control" id="inline-password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-success" type="submit">Войти</button>
+      <p class="alert alert-success form-result" role="status" hidden>Данные прошли проверку.</p>
+    </form>
+
+    <form class="stacked-form" aria-label="Вертикальная форма входа" data-demo-form>
+      <div class="form-group">
+        <label for="stacked-email">Email</label>
+        <input class="form-control" id="stacked-email" type="text" inputmode="email" autocomplete="email"
+               placeholder="Введите email" aria-describedby="email-hint"
+               pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Например, name@example.com" required>
+        <p id="email-hint" class="help-block">Пример строки с подсказкой</p>
+      </div>
+      <div class="form-group">
+        <label for="stacked-password">Пароль</label>
+        <input class="form-control" id="stacked-password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      </div>
+      <div class="checkbox">
+        <label><input type="checkbox"> Чекбокс</label>
+      </div>
+      <button class="btn btn-success" type="submit">Войти</button>
+      <p class="alert alert-success form-result" role="status" hidden>Данные прошли проверку.</p>
+    </form>
+
+    <section class="button-examples" aria-label="Варианты кнопок Bootstrap">
+      <button class="btn btn-default" type="button">Стандартная</button>
+      <button class="btn btn-primary" type="button">Основная</button>
+      <button class="btn btn-success" type="button">Подтвердить</button>
+      <button class="btn btn-info" type="button">Уведомление</button>
+      <button class="btn btn-warning" type="button">Внимание</button>
+      <button class="btn btn-danger" type="button">Отмена</button>
+      <a class="btn btn-link" href="cards.html" aria-label="Ссылка на страницу с карточками">Ссылка</a>
+    </section>
+
+    <section class="table-examples" aria-label="Таблицы Bootstrap">
+      <table class="table table-condensed table-striped demo-table">
+        <caption class="sr-only">Таблица 1</caption>
+        <thead class="sr-only">
+          <tr><th scope="col">Имя</th><th scope="col">Фамилия</th><th scope="col">Почта</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Иван</td><td>Николайчук</td><td>ivan@example.com</td></tr>
+          <tr><td>Мария</td><td>Иванова</td><td>mary@example.com</td></tr>
+          <tr><td>Юлия</td><td>Петренко</td><td>julia@example.com</td></tr>
+        </tbody>
+      </table>
+
+      <table class="table table-condensed table-bordered demo-table">
+        <caption>Таблица 2</caption>
+        <thead>
+          <tr><th scope="col">Имя</th><th scope="col">Фамилия</th><th scope="col">Почта</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Иван</td><td>Николайчук</td><td>ivan@example.com</td></tr>
+          <tr><td>Мария</td><td>Иванова</td><td>mary@example.com</td></tr>
+          <tr><td>Юлия</td><td>Петренко</td><td>julia@example.com</td></tr>
+        </tbody>
+      </table>
+
+      <table class="table table-condensed demo-table table-contextual">
+        <caption>Таблица 3</caption>
+        <thead>
+          <tr>
+            <th class="active" scope="col">Имя (active)</th>
+            <th class="success" scope="col">Фамилия (success)</th>
+            <th class="info" scope="col">Почта (info)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="warning">Иван (warning)</td>
+            <td>Николайчук</td>
+            <td class="danger">ivan@example.com (danger)</td>
+          </tr>
+          <tr><td>Мария</td><td>Иванова</td><td>mary@example.com</td></tr>
+          <tr><td>Юлия</td><td class="active">Петренко (active)</td><td>julia@example.com</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

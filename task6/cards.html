@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточки с котиками — Bootstrap</title>
+  <link rel="stylesheet" href="vendor/bootstrap5/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/bootstrap5/bootstrap.bundle.min.js" defer></script>
+  <script src="js/demo-forms.js" defer></script>
+</head>
+<body class="cards-page">
+  <main class="d-flex flex-wrap justify-content-center gap-5 p-3 pt-5 pb-5">
+    <h1 class="visually-hidden">Карточки с котиками</h1>
+
+    <article class="card meme-card">
+      <img class="card-img-top img-fluid" src="img/kotost.jpg" width="640" height="480" alt="Мем «Котость» с котом Куки">
+      <div class="card-body">
+        <h2 class="h5 card-title">Название карточки</h2>
+        <p class="card-text" lang="en">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+        <button class="btn btn-primary" type="button" lang="en" data-bs-toggle="modal" data-bs-target="#cat-modal">Go somewhere</button>
+      </div>
+    </article>
+
+    <article class="card meme-card">
+      <img class="card-img-top img-fluid" src="img/popcat.jpg" width="640" height="480" alt="Попкэт с закрытой и широко открытой пастью">
+      <div class="card-body">
+        <h2 class="h5 card-title">Название карточки</h2>
+        <p class="card-text" lang="en">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+        <a class="btn btn-primary" href="img/popcat.jpg" lang="en" aria-label="Go somewhere — Pop Cat">Go somewhere</a>
+      </div>
+    </article>
+
+    <article class="card meme-card">
+      <img class="card-img-top img-fluid" src="img/grumpy-cat.jpg" width="640" height="480" alt="Недовольная кошка Grumpy Cat">
+      <div class="card-body">
+        <h2 class="h5 card-title">Название карточки</h2>
+        <p class="card-text" lang="en">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+        <a class="btn btn-primary" href="img/grumpy-cat.jpg" lang="en" aria-label="Go somewhere — Grumpy Cat">Go somewhere</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="modal fade" id="cat-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true" lang="en">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-title">Modal title</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close dialog"></button>
+        </div>
+        <div class="modal-body">
+          <form id="modal-form" data-demo-form>
+            <div class="mb-3">
+              <label class="form-label" for="modal-email">Email address</label>
+              <input class="form-control" id="modal-email" type="email" autocomplete="email" aria-describedby="modal-email-hint" required>
+              <div id="modal-email-hint" class="form-text">We'll never share your email with anyone else.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="modal-password">Password</label>
+              <input class="form-control" id="modal-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" id="modal-check" type="checkbox">
+              <label class="form-check-label" for="modal-check">Check me out</label>
+            </div>
+            <p class="alert alert-success mb-0" role="status" hidden>Form validated successfully.</p>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary" type="submit" form="modal-form">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+.components {
+  padding: 8px 12px 24px;
+}
+
+.stacked-form,
+.components .form-inline .form-result {
+  max-width: 402px;
+}
+
+.stacked-form,
+.button-examples,
+.table-examples {
+  margin-top: 24px;
+}
+
+.components .form-inline .form-group {
+  max-width: 402px;
+}
+
+.components .form-result {
+  margin: 12px 0 0;
+}
+
+.button-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.table-examples .demo-table {
+  width: auto;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.table-examples .demo-table caption {
+  padding: 0;
+  color: inherit;
+  font-size: 13px;
+}
+
+.table-examples .table-contextual {
+  font-size: 12px;
+}
+
+.table-examples .table-contextual th,
+.table-examples .table-contextual td {
+  padding-inline: 6px;
+}
+
+.demo-table td,
+.demo-table th {
+  overflow-wrap: anywhere;
+}
+
+.cards-page {
+  background-color: lightsalmon;
+}
+
+.meme-card {
+  width: 18rem;
+  max-width: 100%;
+}
