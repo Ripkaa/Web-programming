@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инди-симуляторы на ПК | Ripka Studio</title>
+<meta name="description" content="Игры Ripka Studio для ПК. Попробуйте себя в роли кладовщика, бариста и владельца автомойки. Описания игр и системные требования.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="limits.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="logo.svg" width="42" height="42" alt="">Ripka Studio</a>
+<nav><a href="index.html" aria-current="page">Главная</a>
+<a href="#games">Игры</a><a href="#studio">О студии</a></nav><button class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Проверить ПК</button></div></header>
+<main>
+<div class="hero" aria-label="Игры Ripka Studio" role="region">
+<div aria-live="polite"><article class="slide" >
+    <img class="scene" src="box.png" alt="Концепт — Погрузчик с коробками между стеллажами" fetchpriority="high">
+    <div class="wrap"><div class="status">В разработке</div>
+    <h1 class="title">Box to Box</h1>
+    <p>Примите поставку, отсканируйте коробки и наведите порядок на полках в симуляторе склада от первого лица.</p>
+    <a class="cta" href="box.html">Об игре <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article class="slide" hidden>
+    <img class="scene" src="coffee.png" alt="Концепт — Кофемашина и чашка кофе у окна" loading="lazy">
+    <div class="wrap"><div class="status">Концепт</div>
+    <div class="title">Daily Grind</div>
+    <p>Откройте кофейню на углу, настройте помол и запомните, кто из соседей заказывает двойной эспрессо.</p>
+    <a class="cta" href="coffee.html">Об игре <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article class="slide" hidden>
+    <img class="scene" src="wash.png" alt="Концепт — Красное купе в пене на автомойке" loading="lazy">
+    <div class="wrap"><div class="status">Концепт</div>
+    <div class="title">Foam Rush</div>
+    <p>Откройте собственную автомойку. Смойте дорожную грязь, очистите диски и верните блеск каждому кузову.</p>
+    <a class="cta" href="wash.html">Об игре <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article></div>
+<div class="controls wrap">
+<button aria-label="Предыдущая игра" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<button aria-label="Следующая игра" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<b id="count">01</b><div class="track"></div>03
+<div class="thumbs"><button class="thumb" aria-label="Box to Box" aria-pressed="true"><img alt="" src="box.png"></button><button class="thumb" aria-label="Daily Grind" aria-pressed="false"><img alt="" src="coffee.png"></button><button class="thumb" aria-label="Foam Rush" aria-pressed="false"><img alt="" src="wash.png"></button></div></div></div>
+
+<section class="wrap" id="games">
+<h2>Наши игры</h2>
+<div class="cards"><a class="card" href="box.html">
+    <img src="box.png" alt="Погрузчик с коробками между стеллажами" loading="lazy">
+    <h3>Box to Box <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><span>Симулятор склада</span></a><a class="card" href="coffee.html">
+    <img src="coffee.png" alt="Кофемашина и чашка кофе у окна" loading="lazy">
+    <h3>Daily Grind <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><span>Симулятор кофейни</span></a><a class="card" href="wash.html">
+    <img src="wash.png" alt="Красное купе в пене на автомойке" loading="lazy">
+    <h3>Foam Rush <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><span>Симулятор автомойки</span></a></div>
+<small>Иллюстрации игр — концепт-арты. Внешний вид игр может измениться.</small>
+</section>
+<section class="wrap split" id="studio"><h2>О студии</h2><div><p>Ripka Studio — независимая студия. Мы делаем симуляторы для ПК про работу, которую обычно видишь со стороны.</p><p>Всё началось с Box to Box и простого вопроса — как превратить приёмку коробок в игру? Теперь мы придумываем, как передать удовольствие от первой удачной чашки кофе и от идеально чистой машины.</p></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="index.html"><img src="logo.svg" width="42" height="42" alt="">Ripka Studio</a><a href="#">Наверх ↑</a></footer>
+<dialog aria-labelledby="modal"><form>
+<button type="button" aria-label="Закрыть" id="close">×</button>
+<h2 id="modal">Проверить ПК</h2>
+<p>Сравните объём оперативной памяти и свободное место с требованиями игры.</p>
+<label>Игра<select name="game"><option value="box" >Box to Box</option><option value="coffee" >Daily Grind</option><option value="wash" >Foam Rush</option></select></label>
+<label>Оперативная память, ГБ<input name="ram" type="number" min="0" required></label>
+<label>Свободное место, ГБ<input name="disk" type="number" min="0" step="any" required></label>
+<button class="cta">Сравнить</button>
+<output></output>
+</form></dialog>
+</body></html>
