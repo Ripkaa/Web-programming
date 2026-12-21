@@ -1,1 +1,0 @@
-const limits = {"box": [8, 16, 5], "coffee": [4, 8, 3], "wash": [8, 16, 7]};

@@ -1,83 +1,76 @@
-const slides = document.querySelectorAll('.slide');
-const thumbs = document.querySelectorAll('.thumb');
-const form = document.querySelector('form');
-const dialog = document.querySelector('dialog');
-const fields = form.elements;
-const output = form.querySelector('output');
-
-if (slides.length > 1) {
-  let index = 0;
-  function show(n) {
-    index = (n + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== index;
-      const title = slide.querySelector('.title');
-      const heading = document.createElement(slide.hidden ? 'div' : 'h1');
-      heading.className = 'title';
-      heading.textContent = title.textContent;
-      title.replaceWith(heading);
-      thumbs[i].setAttribute('aria-pressed', i === index);
-    });
-    fields.game.selectedIndex = index;
-    output.value = '';
-    document.querySelector('#count').textContent = '0' + (index + 1);
-    document.querySelector('.track').style.setProperty('--progress', (index + 1) / slides.length);
-  }
-  thumbs.forEach((button, i) => button.onclick = () => show(i));
-  document.querySelector('#prev').onclick = () => show(index - 1);
-  document.querySelector('#next').onclick = () => show(index + 1);
-  const hero = document.querySelector('.hero');
-  let start;
-  hero.ontouchstart = e => start = e.touches[0].clientX;
-  hero.ontouchend = e => {
-    const dx = start - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 60) show(index + Math.sign(dx));
-  };
+const find = selector => document.querySelector(selector);
+const menu = find('.burger');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  find('header').classList.toggle('open', open);
+  if (open) find('nav a').focus();
 }
-document.querySelectorAll('.check').forEach(button => {
-  button.onclick = () => dialog.showModal();
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+find('nav').onclick = () => toggleMenu(false);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && find('header.open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
 });
-document.querySelector('#close').onclick = () => dialog.close();
-form.oninput = () => output.value = '';
+
+const modal = find('dialog');
+const form = find('form');
+const phone = form.querySelector('[type=tel]');
+const statusText = modal.querySelector('[role=status]');
+document.querySelectorAll('[data-call]').forEach(button => {
+  button.onclick = () => {
+    toggleMenu(false);
+    form.hidden = false;
+    statusText.textContent = '';
+    find('#choice').textContent = button.dataset.call;
+    modal.showModal();
+    form.querySelector('input').focus();
+  };
+});
+find('.close').onclick = () => modal.close();
+modal.onclose = () => {
+  form.reset();
+  phone.setCustomValidity('');
+};
+phone.oninput = () => {
+  const clean = phone.value.replace(/[()\s-]/g, '');
+  phone.setCustomValidity(/^(?:\+?7|8)?\d{10}$/.test(clean) ? '' : 'Введите номер, например +7 999 123-45-67');
+};
 form.onsubmit = event => {
   event.preventDefault();
-  const [min, recommended, disk] = limits[fields.game.value];
-  const ram = fields.ram.valueAsNumber;
-  const missing = [];
-  if (ram < min) missing.push('оперативной памяти нужно минимум ' + min + ' ГБ');
-  if (fields.disk.valueAsNumber < disk) missing.push('освободите на диске место до ' + disk + ' ГБ');
-  output.value = missing.length ? 'Для запуска ' + missing.join(', ') + '.' :
-    'По памяти и месту на диске ПК соответствует ' +
-    (ram >= recommended ? 'рекомендуемым' : 'минимальным') +
-    ' требованиям. Сверьте также процессор, видеокарту и ОС.';
+  form.hidden = true;
+  statusText.textContent = 'Форма заполнена верно. Это учебный сайт, заявка не отправлена.';
+  find('.close').focus();
 };
 
-const demo = document.querySelector('.demo');
-if (demo) {
-  const play = document.querySelector('.play');
-  const choices = demo.querySelector('.choices');
-  const result = demo.querySelector('output');
-  const again = demo.querySelector('.again');
-  play.onclick = () => {
-    play.hidden = true;
-    demo.hidden = false;
-    choices.firstElementChild.focus();
+const hero = find('.hero');
+if (hero) {
+  const slides = hero.querySelectorAll('.slide');
+  const thumbs = hero.querySelectorAll('.thumbs button');
+  let current = 0;
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.setAttribute('aria-hidden', i !== current);
+      thumbs[i].setAttribute('aria-pressed', i === current);
+    });
+    find('.counter b').textContent = String(current + 1).padStart(2, '0');
+    find('.counter span').style.setProperty('--progress', (current + 1) / slides.length);
+  }
+  thumbs.forEach((thumb, i) => thumb.onclick = () => show(i));
+  find('.next').onclick = () => show(current + 1);
+  find('.prev').onclick = () => show(current - 1);
+  hero.onkeydown = event => {
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
   };
-  [...choices.children].forEach((choice, index) => {
-    choice.onclick = () => {
-      const won = index === Number(demo.dataset.answer);
-      result.value = won ? demo.dataset.success : demo.dataset.hint;
-      if (won) {
-        choices.hidden = true;
-        again.hidden = false;
-        again.focus();
-      }
-    };
-  });
-  again.onclick = () => {
-    result.value = '';
-    choices.hidden = false;
-    again.hidden = true;
-    choices.firstElementChild.focus();
+  let start;
+  hero.ontouchstart = event => start = event.touches[0];
+  hero.ontouchend = event => {
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) show(current - Math.sign(dx));
   };
 }
+
